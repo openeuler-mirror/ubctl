@@ -1858,16 +1858,11 @@ query_err:
 
 int utool_dl_parse_rpc_pkt(struct fwctl_rpc_ub_out *dl_out)
 {
-#define UBCTL_PORT_TYPE_ETH 0U
-
 	int ret = UTOOL_OK;
 
 	if (dl_out == NULL) {
 		utool_err_msg("Param is invalid, dl out is NULL.\n");
 		return UTOOL_ERR_INVALID_PARAM;
-	}
-	if (!dl_out->contain_dlphy) {
-		return UTOOL_OK;
 	}
 
 	ret = utool_module_parse(dl_out, UTOOL_ARRAY_SIZE(g_utool_dl_func_table), g_utool_dl_func_table,
